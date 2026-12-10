@@ -1,7 +1,7 @@
 (function () {
   var root = document.documentElement;
   var preference = "system";
-  var styleMode = "journal";
+  var styleMode = "pokedex";
   var validStyles = ["journal", "pokedex", "unicorn"];
 
   try {
@@ -17,7 +17,7 @@
   }
 
   function applyStyle(value) {
-    styleMode = validStyles.indexOf(value) !== -1 ? value : "journal";
+    styleMode = validStyles.indexOf(value) !== -1 ? value : "pokedex";
     root.setAttribute("data-style", styleMode);
   }
 
