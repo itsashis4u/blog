@@ -1,0 +1,205 @@
+/* Shared styles for personal pages: /now/, /uses/, /notes/ */
+.page-shell {
+  max-width: 780px;
+  padding: 52px 0 80px;
+}
+.page-header {
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 36px;
+}
+.page-title {
+  margin: 0 0 14px;
+  font: 400 clamp(32px, 5vw, 44px)/1.14 var(--font-serif);
+  letter-spacing: -.022em;
+}
+.page-lede {
+  margin: 0;
+  max-width: 620px;
+  color: var(--soft-ink);
+  font: 19px/1.55 var(--font-serif);
+}
+.page-meta {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font: 11px/1.6 var(--font-mono);
+}
+
+.page-section {
+  margin-top: 40px;
+}
+.page-section h2 {
+  margin: 0 0 16px;
+  font: 400 26px/1.25 var(--font-serif);
+  letter-spacing: -.015em;
+}
+.page-section > p {
+  margin: 0 0 14px;
+  color: var(--soft-ink);
+  font-size: 15.5px;
+  line-height: 1.72;
+}
+
+/* Status cards (/now/) */
+.now-page-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.info-card {
+  padding: 20px;
+  background: var(--surface-elevated, var(--surface));
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+:root[data-style="pokedex"] .info-card {
+  background: var(--screen);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--line);
+}
+.info-card-label {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--accent);
+  font: 500 10.5px/1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.info-card h3 {
+  margin: 0 0 8px;
+  font: 500 19px/1.3 var(--font-serif);
+  color: var(--ink);
+}
+.info-card p {
+  margin: 0;
+  color: var(--soft-ink);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+/* Spec rows (/uses/) */
+.spec-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.spec-row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  gap: 8px 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.spec-key {
+  color: var(--muted);
+  font: 11px/1.6 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.spec-val strong {
+  display: block;
+  font: 500 17px/1.35 var(--font-serif);
+  color: var(--ink);
+}
+.spec-val span {
+  display: block;
+  margin-top: 3px;
+  color: var(--soft-ink);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.spec-state {
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: 10.5px/1.4 var(--font-mono);
+  white-space: nowrap;
+}
+.spec-state.is-open {
+  color: var(--accent);
+  border-color: var(--accent-underline);
+}
+
+/* Field log (/notes/) */
+.field-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.field-log-entry {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 10px 22px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.field-log-entry:last-child { border-bottom: 1px solid var(--line); }
+.field-log-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.field-log-meta time {
+  color: var(--muted);
+  font: 11.5px/1.4 var(--font-mono);
+}
+.field-log-body p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15.5px;
+  line-height: 1.68;
+}
+.field-log-link {
+  display: inline-block;
+  margin-top: 8px;
+  font: 500 12.5px/1.4 var(--font-mono);
+}
+
+/* Archive snapshots (/now/) */
+.snapshot-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.snapshot-item {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  align-items: baseline;
+}
+.snapshot-item:last-child { border-bottom: 1px solid var(--line); }
+.snapshot-item time {
+  color: var(--muted);
+  font: 11.5px/1.4 var(--font-mono);
+}
+.snapshot-item p {
+  margin: 0;
+  color: var(--soft-ink);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.page-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 680px) {
+  .page-shell { padding-top: 38px; }
+  .now-page-grid { grid-template-columns: 1fr; }
+  .spec-row { grid-template-columns: 1fr; gap: 4px; }
+  .spec-state { justify-self: start; margin-top: 4px; }
+  .field-log-entry, .snapshot-item { grid-template-columns: 1fr; gap: 8px; }
+  .field-log-meta { flex-direction: row; align-items: center; }
+}

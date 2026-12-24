@@ -1,0 +1,121 @@
+---
+layout: layouts/base.njk
+templateClass: tmpl-post
+permalink: /uses/
+title: Uses & Workbench
+description: The stack, performance lab, and in-progress small-form-factor PC build Ashish uses and plans in Bengaluru.
+pageCss: /css/pages.css
+---
+<div class="page-shell">
+  <header class="page-header">
+    <p class="page-kicker">Uses &amp; Hardware Workbench</p>
+    <h1 class="page-title">Setup, tools &amp; the SFF build</h1>
+    <p class="page-lede">A running log of the stack I ship with, how I measure mobile performance, and the quiet small-form-factor PC I’m putting together off the clock.</p>
+    <p class="page-meta">Status: Part-picking · Last updated: December 2026</p>
+  </header>
+
+  <section class="page-section" aria-labelledby="sff-title">
+    <h2 id="sff-title">Small-form-factor PC build</h2>
+    <p>Target: a compact, quiet machine in Bengaluru that handles Android/iOS builds, local LLMs, and weekend gaming without desk clutter. Exact SKUs below are intentionally open until I lock down availability and pricing.</p>
+    <ul class="spec-list">
+      <li class="spec-row">
+        <span class="spec-key">Chassis</span>
+        <div class="spec-val">
+          <strong>Sub-15L high-airflow mesh case</strong>
+          <span>Prioritizing clean thermal paths and easy access over RGB glass.</span>
+        </div>
+        <span class="spec-state is-open">Part-picking</span>
+      </li>
+      <li class="spec-row">
+        <span class="spec-key">Cooling</span>
+        <div class="spec-val">
+          <strong>Low-RPM Noctua fan curve</strong>
+          <span>Tuned for quiet idle acoustics and sustained multi-core builds.</span>
+        </div>
+        <span class="spec-state is-open">Target locked</span>
+      </li>
+      <li class="spec-row">
+        <span class="spec-key">CPU / GPU</span>
+        <div class="spec-val">
+          <strong>TBD — balanced for builds &amp; local LLMs</strong>
+          <span>Weighing thermals, VRAM headroom, and local pricing in India.</span>
+        </div>
+        <span class="spec-state is-open">Comparing</span>
+      </li>
+      <li class="spec-row">
+        <span class="spec-key">Workload</span>
+        <div class="spec-val">
+          <strong>Android/iOS builds, local LLMs &amp; weekend gaming</strong>
+          <span>The build has to earn its desk space for both weekdays and nights.</span>
+        </div>
+        <span class="spec-state">Goal</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="page-section" aria-labelledby="mobile-lab-title">
+    <h2 id="mobile-lab-title">Mobile performance lab</h2>
+    <ul class="spec-list">
+      <li class="spec-row">
+        <span class="spec-key">Test target</span>
+        <div class="spec-val">
+          <strong>One reference mid-range Android device</strong>
+          <span>Release builds with minify + Hermes enabled—never trust debug JS or flagship phones alone.</span>
+        </div>
+        <span class="spec-state">Rule of thumb</span>
+      </li>
+      <li class="spec-row">
+        <span class="spec-key">Profiling</span>
+        <div class="spec-val">
+          <strong>Android Studio CPU Profiler &amp; Xcode Instruments</strong>
+          <span>Separate native shell init from Hermes parse/execute before optimizing anything.</span>
+        </div>
+        <span class="spec-state">Daily</span>
+      </li>
+      <li class="spec-row">
+        <span class="spec-key">Debugging</span>
+        <div class="spec-val">
+          <strong>React Native DevTools (formerly Flipper)</strong>
+          <span>For layout inspection, network traces, and quick Redux/state checks.</span>
+        </div>
+        <span class="spec-state">Daily</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="page-section" aria-labelledby="stack-title">
+    <h2 id="stack-title">Everyday stack &amp; this blog</h2>
+    <ul class="spec-list">
+      <li class="spec-row">
+        <span class="spec-key">App Stack</span>
+        <div class="spec-val">
+          <strong>TypeScript · React Native · Hermes · Redux</strong>
+          <span>Core tools behind consumer mobile and e-commerce/healthcare systems.</span>
+        </div>
+        <span class="spec-state">Work</span>
+      </li>
+      <li class="spec-row">
+        <span class="spec-key">CI / Delivery</span>
+        <div class="spec-val">
+          <strong>Bitbucket Pipelines · GitHub · Automated gates</strong>
+          <span>Bundle-size checks, linting, and test gates so budgets don’t drift silently.</span>
+        </div>
+        <span class="spec-state">Work</span>
+      </li>
+      <li class="spec-row">
+        <span class="spec-key">This Website</span>
+        <div class="spec-val">
+          <strong>Eleventy (11ty) · Vanilla CSS &amp; JS · Netlify</strong>
+          <span>No client framework, Newsreader + JetBrains Mono, and switchable aesthetic cartridges.</span>
+        </div>
+        <span class="spec-state">Active</span>
+      </li>
+    </ul>
+  </section>
+
+  <nav class="page-footer-links" aria-label="Related pages">
+    <a class="tag-pill" href="{{ '/now/' | url }}">/now · Current focus →</a>
+    <a class="tag-pill" href="{{ '/notes/' | url }}">/notes · Field log →</a>
+    <a class="tag-pill" href="{{ '/about/' | url }}">/about · Career arc →</a>
+  </nav>
+</div>

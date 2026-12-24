@@ -1,0 +1,39 @@
+---
+layout: layouts/base.njk
+templateClass: tmpl-post
+permalink: /notes/
+title: Field Log & Notes
+description: Short, informal updates on things Ashish is building, tweaking, and noticing.
+pageCss: /css/pages.css
+---
+<div class="page-shell">
+  <header class="page-header">
+    <p class="page-kicker">Field Log · Micro-Notes</p>
+    <h1 class="page-title">Short notes</h1>
+    <p class="page-lede">Small updates that don’t need a full essay—tweaks to this site, performance observations, and snapshots as projects move along.</p>
+    <p class="page-meta">Powered by <code>_data/notes.json</code> · {{ notes.length }} entries so far</p>
+  </header>
+
+  <section class="page-section" aria-label="Field log entries">
+    <ul class="field-log">
+      {% for note in notes %}
+      <li class="field-log-entry">
+        <div class="field-log-meta">
+          <time datetime="{{ note.date }}">{{ note.label }}</time>
+          {% if note.tag %}<span class="tag-pill">{{ note.tag }}</span>{% endif %}
+        </div>
+        <div class="field-log-body">
+          <p>{{ note.text }}</p>
+          {% if note.link %}<a class="field-log-link" href="{{ note.link | url }}">{{ note.linkText or 'Read more →' }}</a>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <nav class="page-footer-links" aria-label="Related pages">
+    <a class="tag-pill" href="{{ '/posts/' | url }}">Long-form writing →</a>
+    <a class="tag-pill" href="{{ '/now/' | url }}">/now · Current focus →</a>
+    <a class="tag-pill" href="{{ '/uses/' | url }}">/uses · Setup &amp; SFF build →</a>
+  </nav>
+</div>
