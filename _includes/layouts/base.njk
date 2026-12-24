@@ -117,6 +117,7 @@
       <nav class="site-nav" aria-label="Main navigation">
         <a href="{{ '/' | url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
         <a href="{{ '/posts/' | url }}"{% if page.url == '/posts/' %} aria-current="page"{% elif type == 'article' or page.url.startsWith('/tags/') %} aria-current="location"{% endif %}>Writing</a>
+        <a href="{{ '/notes/' | url }}"{% if page.url == '/notes/' %} aria-current="page"{% endif %}>Notes</a>
         <a href="{{ '/about/' | url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
       </nav>
       <div class="masthead-controls">
@@ -149,6 +150,8 @@
     <footer class="site-footer">
       <span>&copy; 2026 Ashish Kumar Badtiya <span class="footer-sep" aria-hidden="true">·</span> <span class="mono footer-loc">Bengaluru</span></span>
       <div class="footer-links">
+        <a href="{{ '/now/' | url }}">Now</a>
+        <a href="{{ '/uses/' | url }}">Uses</a>
         <a href="https://github.com/itsashis4u">GitHub</a>
         <a href="https://www.linkedin.com/in/itsashis4u">LinkedIn</a>
         <a href="https://twitter.com/itsashis4u">X</a>

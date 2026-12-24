@@ -35,6 +35,19 @@ type: article
     <div class="post-body">{{ content | safe }}</div>
 
     <footer class="article-footer">
+      <div class="article-signoff">
+        <div class="signoff-badge mono" aria-hidden="true">AKB</div>
+        <div class="signoff-copy">
+          <p class="signoff-line"><strong>Written by Ashish</strong> in Bengaluru. Hit a different trade-off or disagree with something here? Reply via <a href="mailto:{{ metadata.author.email }}">email</a> or <a href="https://twitter.com/{{ metadata.twitter.username }}">X</a>.</p>
+          <p class="signoff-links mono">
+            <a href="{{ '/about/' | url }}">About</a>
+            <span aria-hidden="true"> · </span>
+            <a href="{{ '/now/' | url }}">Now</a>
+            <span aria-hidden="true"> · </span>
+            <a href="{{ '/notes/' | url }}">Field log</a>
+          </p>
+        </div>
+      </div>
       <div class="article-footer-tags">
         <span class="lbl">Filed under</span>
         {% for tag in visibleTags %}<a href="{{ ('/tags/' + tag + '/') | url }}" class="tag-pill">{{ tag }}</a>{% endfor %}
@@ -83,6 +96,12 @@ type: article
         <span class="lbl">Field Specs &amp; Marginalia</span>
         {% if marginalia.note %}
         <p class="marginalia-callout">{{ marginalia.note }}</p>
+        {% endif %}
+        {% if marginalia.bias %}
+        <div class="marginalia-group">
+          <h2>My bias</h2>
+          <p class="marginalia-bias">{{ marginalia.bias }}</p>
+        </div>
         {% endif %}
         {% if marginalia.shipsWith and marginalia.shipsWith.length %}
         <div class="marginalia-group">

@@ -1,0 +1,61 @@
+---
+layout: layouts/base.njk
+templateClass: tmpl-post
+permalink: /now/
+title: Now
+description: What Ashish Kumar Badtiya is focused on right now in Bengaluru — work, craft, and off-the-clock projects.
+pageCss: /css/pages.css
+---
+<div class="page-shell">
+  <header class="page-header">
+    <p class="page-kicker">Now · Living Snapshot</p>
+    <h1 class="page-title">What I’m doing now</h1>
+    <p class="page-lede">A short, honest status page inspired by <a href="https://nownownow.com/">nownownow.com</a>—the things actually taking up my weeks right now.</p>
+    <p class="page-meta">Last updated: December 2026 · From Bengaluru, India</p>
+  </header>
+
+  <section class="page-section" aria-label="Current focus areas">
+    <div class="now-page-grid">
+      <article class="info-card">
+        <span class="info-card-label">01 · Work</span>
+        <h3>Mobile architecture at Apollo 24|7</h3>
+        <p>Leading mobile engineering for the pharmacy vertical—evolving a headless-CMS dynamic screen engine and keeping cold-start and tap-to-response budgets enforced in CI.</p>
+      </article>
+      <article class="info-card">
+        <span class="info-card-label">02 · Writing &amp; Craft</span>
+        <h3>Practical performance checklists</h3>
+        <p>Distilling real React Native flamechart habits into short notes and small interactive tools, plus keeping this site lightweight and fun to tinker with.</p>
+      </article>
+      <article class="info-card">
+        <span class="info-card-label">03 · Off the Clock</span>
+        <h3>Planning a quiet SFF PC build</h3>
+        <p>Still part-picking a sub-15L small-form-factor build aimed at Android/iOS builds, local LLMs, and weekend gaming without sounding like a jet engine. <a href="{{ '/uses/' | url }}">See the workbench →</a></p>
+      </article>
+      <article class="info-card">
+        <span class="info-card-label">04 · This Site</span>
+        <h3>Making it more personal</h3>
+        <p>Flipped Pokédex mode to be the default cartridge, added a short-note field log, and carved out dedicated <code>/now/</code> and <code>/uses/</code> pages.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="page-section" aria-labelledby="now-archive-title">
+    <h2 id="now-archive-title">Previous snapshots</h2>
+    <ul class="snapshot-list">
+      <li class="snapshot-item">
+        <time datetime="2026-10">October 2026</time>
+        <p>Redesigned the blog with switchable Journal, Pokédex, and Unicorn cartridges, shipped the expanded About dossier, and added the Cold-Start Budget Simulator.</p>
+      </li>
+      <li class="snapshot-item">
+        <time datetime="2026-09">September 2026</time>
+        <p>Published the React Native startup budget and interaction budget notes after spending a stretch trimming mid-range Android launch traces.</p>
+      </li>
+    </ul>
+  </section>
+
+  <nav class="page-footer-links" aria-label="Related pages">
+    <a class="tag-pill" href="{{ '/uses/' | url }}">/uses · Setup &amp; SFF build →</a>
+    <a class="tag-pill" href="{{ '/notes/' | url }}">/notes · Field log →</a>
+    <a class="tag-pill" href="{{ '/about/' | url }}">/about · Career arc →</a>
+  </nav>
+</div>

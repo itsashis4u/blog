@@ -1,0 +1,34 @@
+[
+  {
+    "date": "2026-12-10",
+    "label": "10 Dec 2026",
+    "tag": "site",
+    "text": "Flipped Pokédex mode to be the default cartridge on first visit—life is too short for a completely serious engineering blog. Journal and Unicorn are still one click away in the top bar.",
+    "link": "/",
+    "linkText": "Home →"
+  },
+  {
+    "date": "2026-10-20",
+    "label": "20 Oct 2026",
+    "tag": "site",
+    "text": "Added the expanded About page with a 10-year career arc, printable CV stylesheet, and the sticky marginalia rail on posts—plus cleaned up duplicate viewport and title tags.",
+    "link": "/about/",
+    "linkText": "See /about →"
+  },
+  {
+    "date": "2026-09-12",
+    "label": "12 Sep 2026",
+    "tag": "react-native",
+    "text": "Published a short interaction-budget checklist: press → feedback within ~100ms on mid-range Android, because flagships hide jank.",
+    "link": "/posts/ship-fewer-js-threads/",
+    "linkText": "Read note →"
+  },
+  {
+    "date": "2026-09-10",
+    "label": "10 Sep 2026",
+    "tag": "performance",
+    "text": "Built an interactive cold-start budget simulator directly inside the startup-budget post so readers can drag buckets and see how bundle bloat trips a 2.5s CI gate.",
+    "link": "/posts/react-native-startup-budget/",
+    "linkText": "Try simulator →"
+  }
+]

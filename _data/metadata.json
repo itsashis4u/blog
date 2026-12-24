@@ -1,10 +1,10 @@
 {
   "title": "Ashish | Blog",
   "url": "https://www.ashishkumar.dev/",
-  "description": "I write my thoughts about web and mobile apps",
+  "description": "Field notes on React Native performance, mobile architecture, and small web experiments by Ashish Kumar Badtiya.",
   "favicon": "/img/android-chrome-512x512.png",
   "feed": {
-    "subtitle": "I write my thoughts about web and mobile apps",
+    "subtitle": "Field notes on React Native performance, mobile architecture, and small web experiments.",
     "filename": "feed.xml",
     "path": "/feed/feed.xml",
     "id": "https://www.ashishkumar.dev/"

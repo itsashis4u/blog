@@ -7,6 +7,7 @@ tags:
   - performance
 layout: layouts/post.njk
 marginalia:
+  bias: "Delete one accidental dependency before you spend a week adding useMemo."
   shipsWith:
     - Android Studio CPU Profiler
     - Hermes release bytecode

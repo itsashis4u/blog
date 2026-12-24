@@ -8,13 +8,15 @@ pageCss: /css/home.css
 <div class="home-page">
   <section class="home-intro" aria-labelledby="home-title">
     <div class="pokeball" aria-hidden="true"><span></span></div>
-    <p class="home-kicker">A developer’s field journal · Bengaluru</p>
+    <p class="home-kicker">Ashish Kumar Badtiya · Bengaluru, India</p>
     <h1 id="home-title">Hi, I’m Ashish.</h1>
-    <p class="home-lede">Senior Principal Engineer at <em>Apollo 24|7</em>. This is my corner of the internet — field notes on React Native performance, mobile architecture, and small web experiments.</p>
+    <p class="home-lede">I build fast mobile apps by day—currently Senior Principal Engineer at <em>Apollo 24|7</em>—and keep this small corner of the web for performance field notes, tinkering with React Native, and whatever I’m building off the clock.</p>
     <div class="home-actions">
       <a class="text-link arrow-link" href="{{ '/about/' | url }}">More about me <span aria-hidden="true">→</span></a>
       <span class="action-dot" aria-hidden="true">·</span>
-      <a class="text-link arrow-link muted-link" href="{{ '/tags/' | url }}">Browse by topic <span aria-hidden="true">→</span></a>
+      <a class="text-link arrow-link muted-link" href="{{ '/now/' | url }}">What I’m doing now <span aria-hidden="true">→</span></a>
+      <span class="action-dot" aria-hidden="true">·</span>
+      <a class="text-link arrow-link muted-link" href="{{ '/uses/' | url }}">Setup &amp; PC build <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -50,9 +52,10 @@ pageCss: /css/home.css
   <section class="home-section now-section" aria-labelledby="now-title">
     <div class="section-heading">
       <div>
-        <p class="section-label">Now · October 2026</p>
-        <h2 id="now-title">Field telemetry &amp; current focus</h2>
+        <p class="section-label">Now · December 2026</p>
+        <h2 id="now-title">What’s keeping me busy</h2>
       </div>
+      <a class="text-link arrow-link" href="{{ '/now/' | url }}">Full /now log <span aria-hidden="true">→</span></a>
     </div>
     <div class="now-grid">
       <article class="now-card">
@@ -62,16 +65,33 @@ pageCss: /css/home.css
       </article>
       <article class="now-card">
         <span class="now-card-index">02 · Craft</span>
-        <h3>Zero-Bloat Web &amp; Hermes</h3>
-        <p>Writing practical checklists on React Native flamecharts, JS thread discipline, and tactile static web interfaces.</p>
+        <h3>Hermes, Budgets &amp; Small Web</h3>
+        <p>Writing practical checklists on React Native flamecharts, JS thread discipline, and tactile static interfaces that stay tiny.</p>
       </article>
       <article class="now-card">
         <span class="now-card-index">03 · Off the Clock</span>
-        <h3>Custom PC Build</h3>
-        <p>Part-picking and planning a quiet, small-form-factor PC build from scratch in Bengaluru.</p>
+        <h3>Quiet SFF PC Build</h3>
+        <p>Part-picking a compact, small-form-factor machine from scratch in Bengaluru. <a class="inline-quiet-link" href="{{ '/uses/' | url }}">See the workbench →</a></p>
       </article>
     </div>
   </section>
+
+  {% if notes and notes.length %}
+  <section class="home-section notes-teaser" aria-labelledby="notes-title">
+    <div class="section-heading">
+      <h2 id="notes-title">Field log &amp; short notes</h2>
+      <a class="text-link arrow-link" href="{{ '/notes/' | url }}">All notes ({{ notes.length }}) <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="notes-teaser-list">
+      {% for note in notes | head(3) %}
+      <li class="notes-teaser-item">
+        <time class="mono" datetime="{{ note.date }}">{{ note.label }}</time>
+        <p>{{ note.text }} {% if note.link %}<a href="{{ note.link | url }}">{{ note.linkText or 'Read more →' }}</a>{% endif %}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 
   <section class="home-section projects-section" aria-labelledby="projects-title">
     <div class="section-heading">
@@ -81,7 +101,7 @@ pageCss: /css/home.css
     <a class="project-row" href="https://github.com/itsashis4u/blog">
       <div class="project-main">
         <span class="project-name">ashishkumar.dev <span aria-hidden="true">↗</span></span>
-        <span class="project-description">Personal field journal with switchable aesthetic cartridges, marginalia sidenotes, and interactive performance tools.</span>
+        <span class="project-description">This site — a static Eleventy field journal with switchable aesthetic cartridges, marginalia sidenotes, and interactive performance tools.</span>
       </div>
       <span class="project-status">Eleventy · Active</span>
     </a>
@@ -99,9 +119,23 @@ pageCss: /css/home.css
       </div>
       <span class="project-status">Experiment · 2022</span>
     </a>
+    <a class="project-row" href="https://github.com/itsashis4u/pagesheetApp">
+      <div class="project-main">
+        <span class="project-name">pagesheetApp <span aria-hidden="true">↗</span></span>
+        <span class="project-description">Animated bottom-sheet component experiment built in React Native without relying on a modal.</span>
+      </div>
+      <span class="project-status">React Native · 2021</span>
+    </a>
+    <a class="project-row" href="https://github.com/itsashis4u/cli-dictionary">
+      <div class="project-main">
+        <span class="project-name">cli-dictionary <span aria-hidden="true">↗</span></span>
+        <span class="project-description">Small Node command-line dictionary tool for quick terminal lookups.</span>
+      </div>
+      <span class="project-status">JavaScript · 2020</span>
+    </a>
   </section>
 
   {% include "pokemon-habitats.njk" %}
 
-  <p class="home-colophon">// always a work in progress · tip: try the Pokédex or Unicorn cartridges in the top bar</p>
+  <p class="home-colophon">// built by hand with Eleventy · Pokédex is on by default because personal sites should be a little fun — switch to Journal or Unicorn in the top bar anytime</p>
 </div>

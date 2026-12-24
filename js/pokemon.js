@@ -3,10 +3,10 @@
   if (!roamer) return;
   var choices = ["pikachu", "bulbasaur", "charmander", "squirtle"];
   var buddies = {
-    pikachu: { name: "Pikachu", move: "Pika pika! Thunder Shock!", greeting: "Pikachu is exploring. Click to say hello." },
-    bulbasaur: { name: "Bulbasaur", move: "Bulba! Vine Whip!", greeting: "Bulbasaur found a good spot to read." },
-    charmander: { name: "Charmander", move: "Char! Ember!", greeting: "Charmander is warming up to this adventure." },
-    squirtle: { name: "Squirtle", move: "Squirtle! Bubble!", greeting: "Squirtle is making a splash." }
+    pikachu: { name: "Pikachu", move: "Pika! Keep the JS thread unblocked!", greeting: "Pikachu is profiling cold starts. Click to say hi." },
+    bulbasaur: { name: "Bulbasaur", move: "Bulba! Measure first, rewrite later.", greeting: "Bulbasaur found a quiet patch of grass to read field notes." },
+    charmander: { name: "Charmander", move: "Char! Watching those SFF PC thermals!", greeting: "Charmander is warming up the bench for a late-night build." },
+    squirtle: { name: "Squirtle", move: "Squirtle! Smooth 60fps ripples!", greeting: "Squirtle is keeping things cool in Bengaluru traffic." }
   };
   var current = "pikachu";
   try { var saved = localStorage.getItem("pokemon-companion"); if (choices.indexOf(saved) !== -1) current = saved; } catch (error) {}
@@ -35,17 +35,17 @@
   function mood(value) { roamer.dataset.mood = value || ""; }
   function habitatReaction(kind) {
     if (kind === "pond") {
-      if (current === "squirtle") { mood("splash"); return "Squirtle used Bubble! This pond feels like home."; }
-      if (current === "charmander") { mood("warm"); return "Charmander keeps its tail safely away from the water."; }
-      return buddies[current].name + " watches the ripples from the shore.";
+      if (current === "squirtle") { mood("splash"); return "Squirtle used Bubble! Cooler than a quiet Noctua fan curve."; }
+      if (current === "charmander") { mood("warm"); return "Charmander stays dry—thermal throttling is not an option."; }
+      return buddies[current].name + " watches the ripples like an idle flamechart.";
     }
     if (kind === "grass") {
-      if (current === "bulbasaur") { mood("rest"); return "Bulbasaur settles into the grass. Just five more minutes…"; }
-      if (current === "pikachu") { mood("spark"); return "Pikachu heard a rustle! Time to investigate."; }
-      return buddies[current].name + " peeks through the tall grass.";
+      if (current === "bulbasaur") { mood("rest"); return "Bulbasaur settles into the grass. Shipped the PR—five more minutes…"; }
+      if (current === "pikachu") { mood("spark"); return "Pikachu spotted a stray JS bundle regression in the tall grass!"; }
+      return buddies[current].name + " peeks through the tall grass for side projects.";
     }
-    if (current === "charmander") { mood("warm"); return "Charmander tends the campfire. A perfect little reading light."; }
-    mood("rest"); return buddies[current].name + " takes a quiet break by the campfire.";
+    if (current === "charmander") { mood("warm"); return "Charmander tends the campfire. Perfect light for reading marginalia."; }
+    mood("rest"); return buddies[current].name + " pauses by the campfire between release trains.";
   }
   function markHabitat(element) {
     document.querySelectorAll(".habitat").forEach(function (item) {
@@ -101,7 +101,7 @@
   }
   function place() {
     if (!isPokedexActive()) return;
-    var width = window.innerWidth;
+    var width = document.documentElement.clientWidth || window.innerWidth;
     var height = window.innerHeight;
     var size = roamer.offsetWidth || 104;
     var narrow = width < 1100;

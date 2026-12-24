@@ -8,6 +8,7 @@ tags:
   - javascript
 layout: layouts/post.njk
 marginalia:
+  bias: "Flamecharts lie less than gut feel—fix the fattest frame first."
   shipsWith:
     - InteractionManager
     - FlashList / FlatList tuning

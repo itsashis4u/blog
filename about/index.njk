@@ -9,12 +9,25 @@ pageCss: /css/about.css
 <div class="about-page">
   <div class="about-main">
     <div class="about-top-bar">
-      <p class="page-kicker">Dossier &amp; Experience · 2016 – 2026</p>
+      <p class="page-kicker">About &amp; Experience · 2016 – 2026</p>
       <button type="button" class="print-cv-btn mono" onclick="window.print()" aria-label="Print or save page as PDF">Print / Save CV ↗</button>
     </div>
 
-    <h1 class="disp about-lede-title">I&rsquo;m a Senior Principal Engineer at Apollo 24|7 in Bengaluru, leading mobile architecture and performance for the pharma platform.</h1>
-    <p class="about-lede-body">I work in TypeScript and React Native day to day, backed by a decade of shipping consumer mobile and web systems across healthcare, clinical AI, and global retail. Since 2016, my path has run through <strong>KeepWorks</strong>, <strong>Practo</strong>, <strong>Walmart Global Tech</strong>, <strong>Abridge</strong>, and <strong>Apollo 24|7</strong>.</p>
+    <div class="about-hero">
+      <div class="author-badge" aria-hidden="true">
+        <span class="author-badge-initials">AKB</span>
+        <span class="author-badge-loc mono">BLR</span>
+      </div>
+      <div class="about-hero-copy">
+        <h1 class="disp about-lede-title">I&rsquo;m Ashish—Senior Principal Engineer at Apollo 24|7 in Bengaluru, focused on mobile architecture and performance.</h1>
+      </div>
+    </div>
+    <p class="about-lede-body">I work in TypeScript and React Native day to day, backed by a decade of shipping consumer mobile and web systems across healthcare, clinical AI, and global retail. I studied CS at IIIT Bhubaneswar in Odisha, moved to Bengaluru in 2016, and have since built products at <strong>KeepWorks</strong>, <strong>Practo</strong>, <strong>Walmart Global Tech</strong>, <strong>Abridge</strong>, and <strong>Apollo 24|7</strong>.</p>
+    <div class="about-personal-links">
+      <a class="tag-pill" href="{{ '/now/' | url }}">/now · What I’m doing →</a>
+      <a class="tag-pill" href="{{ '/uses/' | url }}">/uses · Setup &amp; SFF build →</a>
+      <a class="tag-pill" href="{{ '/notes/' | url }}">/notes · Field log →</a>
+    </div>
 
     <section class="about-arc" aria-label="Ten-year career trajectory">
       <div class="about-arc-header">
@@ -199,10 +212,31 @@ pageCss: /css/about.css
       </div>
     </div>
 
+    <section class="about-principles" aria-labelledby="principles-title">
+      <h2 id="principles-title" class="disp about-section-title">How I think about building</h2>
+      <div class="systems-grid">
+        <article class="system-card">
+          <span class="mono system-tag">01 · Performance</span>
+          <h3>Flagships hide jank</h3>
+          <p>I test cold starts and taps on mid-range Android devices before celebrating an optimization. A budget without a CI gate usually stays a wish.</p>
+        </article>
+        <article class="system-card">
+          <span class="mono system-tag">02 · Trade-offs</span>
+          <h3>Cut weight before rewriting</h3>
+          <p>Removing one accidental dependency or deferring non-critical startup work usually beats a week of memoization theater or a framework rewrite.</p>
+        </article>
+        <article class="system-card">
+          <span class="mono system-tag">03 · The Web</span>
+          <h3>Keep personal sites small &amp; fun</h3>
+          <p>This blog is plain HTML, CSS, a tiny bit of vanilla JS, and zero tracking clutter—with a roaming Pokémon on by default just because it makes me smile.</p>
+        </article>
+      </div>
+    </section>
+
     <div class="about-colophon">
       <div class="colophon-header">
         <span class="lbl">Off the clock · Hardware Workbench</span>
-        <span class="mono colophon-status">Status: Part-picking</span>
+        <a class="mono colophon-status" href="{{ '/uses/' | url }}">Part-picking · View /uses →</a>
       </div>
       <p class="disp about-colophon-text"><em>I&rsquo;m into PC hardware, and I&rsquo;m spec&rsquo;ing out a quiet small-form-factor machine to build from scratch.</em></p>
       <div class="rig-blueprint">
@@ -212,7 +246,7 @@ pageCss: /css/about.css
         </div>
         <div class="rig-cell">
           <span class="mono rig-label">Thermals</span>
-          <strong>High-airflow mesh, low-RPM noctua curve</strong>
+          <strong>High-airflow mesh, low-RPM Noctua curve</strong>
         </div>
         <div class="rig-cell">
           <span class="mono rig-label">Workload</span>
