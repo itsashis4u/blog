@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-26",
+    "label": "26 Dec 2026",
+    "tag": "mobile-ui",
+    "text": "The arrow didn’t get bigger. Tap just beside Back, then switch to Room to tap and try the same spot. The icon stays put; the hit area changes. A wider target still has to leave room for Search.",
+    "link": "/notes/tap-targets/",
+    "linkText": "Try the tap lab →"
+  },
+  {
     "date": "2026-12-10",
     "label": "10 Dec 2026",
     "tag": "site",

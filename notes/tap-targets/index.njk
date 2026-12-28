@@ -1,0 +1,52 @@
+---
+layout: layouts/base.njk
+templateClass: tmpl-post
+hideCompanion: true
+permalink: /notes/tap-targets/
+title: The arrow didn’t get bigger.
+description: A tiny interactive field note on giving a mobile tap target more room without stealing taps from Search.
+pageCss:
+  - /css/pages.css
+  - /css/tap-lab.css
+---
+<div class="page-shell">
+  <header class="page-header">
+    <p class="page-kicker">Field Log · Interaction sketch 01</p>
+    <h1 class="page-title">The arrow didn’t get bigger.</h1>
+    <p class="page-lede">It just got easier to hit. One of the small details I look for when working on mobile interfaces: can the thumb be a little imprecise without the layout getting busier?</p>
+    <p class="page-meta"><time datetime="2026-12-26">26 Dec 2026</time> · Mobile UI · Pikachu is taking a break for this experiment.</p>
+  </header>
+  <section class="tap-lab" aria-labelledby="tap-lab-title" data-tap-lab>
+    <p class="tap-lab-label">Tap lab · Fictional UI</p>
+    <h2 id="tap-lab-title">Try the same tap twice</h2>
+    <p>Tap the peach dot next to the arrow. Switch to <strong>Room to tap</strong> and try that same spot again.</p>
+    <div class="tap-lab-controls" role="group" aria-label="Tap target size">
+      <button type="button" data-tap-mode="tight" aria-pressed="true">Icon only</button>
+      <button type="button" data-tap-mode="expanded" aria-pressed="false">Room to tap</button>
+      <button type="button" data-tap-outline aria-pressed="false">Show target</button>
+    </div>
+    <div class="tap-lab-stage" data-mode="tight" data-outline="false" aria-label="Example search header" role="group">
+      <div class="tap-lab-lane">
+        <button type="button" class="tap-lab-back" aria-label="Back (demo)">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5m0 0 6-6m-6 6 6 6"/></svg>
+        </button>
+        <span class="tap-lab-dot" aria-hidden="true"></span>
+      </div>
+      <input type="search" aria-label="Search (demo)" placeholder="Search anything…" autocomplete="off" spellcheck="false">
+    </div>
+    <p class="tap-lab-status" role="status" aria-live="polite" aria-atomic="true">Ready. Try tapping the dot.</p>
+    <p class="tap-lab-caption">Turn on <strong>Show target</strong> to see where Back stops and Search begins. Using a keyboard? Tab to Back or Search; both remain separate controls.</p>
+    <noscript><p>The interactive controls need JavaScript. The explanation below covers the same tradeoff.</p></noscript>
+  </section>
+  <section class="page-section">
+    <h2>The tradeoff</h2>
+    <p>Give the thumb more room without stealing taps from the next control. The arrow is 18 × 18 CSS pixels in both modes; the illustrative Back target moves from 24 × 24 to 48 × 48. Search stays the same size and in the same place.</p>
+    <p>These are browser-sketch dimensions, not a measurement of a production app. Enlarging a target is only a win if both adjacent controls still work, including right near their edges.</p>
+    <p>It’s the kind of small interaction detail worth testing with real thumbs on real devices, not just a polished screenshot.</p>
+  </section>
+  <nav class="page-footer-links" aria-label="Related pages">
+    <a class="tag-pill" href="{{ '/notes/' | url }}">← All notes</a>
+    <a class="tag-pill" href="{{ '/posts/ship-fewer-js-threads/' | url }}">Interaction budget →</a>
+  </nav>
+</div>
+<script src="{{ '/js/tap-lab.js' | url }}" defer></script>
