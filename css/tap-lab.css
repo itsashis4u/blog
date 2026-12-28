@@ -1,0 +1,43 @@
+/* A self-contained, deliberately dark lab instrument inside any cartridge. */
+.tap-lab {
+  color-scheme: dark;
+  box-sizing: border-box;
+  background: #1d2923;
+  color: #edf2d7;
+  border: 1px solid #617264;
+  border-radius: 14px;
+  padding: clamp(12px, 3vw, 24px);
+  overflow-wrap: anywhere;
+}
+.tap-lab *, .tap-lab *::before, .tap-lab *::after { box-sizing: border-box; }
+.tap-lab h2 { font: 600 22px/1.25 var(--font-serif); color: inherit; margin: 4px 0 10px; }
+.tap-lab p { margin: 10px 0; color: inherit; }
+.tap-lab .tap-lab-label { margin: 0; color: #def782; font: 700 11px/1.5 var(--font-mono); letter-spacing: .09em; text-transform: uppercase; }
+.tap-lab-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.tap-lab button, .tap-lab input { font: inherit; text-transform: none; }
+.tap-lab-controls button {
+  cursor: pointer; min-height: 44px; color: #edf2d7; background: #141d1a;
+  border: 1px solid #637765; border-radius: 8px; padding: 8px 11px;
+}
+.tap-lab-controls button[aria-pressed="true"] { background: #def782; border-color: #def782; color: #1a2613; font-weight: 700; }
+.tap-lab button:focus-visible, .tap-lab input:focus-visible { outline: 2px solid #def782; outline-offset: 3px; }
+.tap-lab-stage {
+  display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center;
+  gap: 12px; min-height: 76px; padding: 8px 10px;
+  background: #111819; border: 1px solid #617264; border-radius: 12px;
+}
+.tap-lab-lane { height: 48px; position: relative; }
+.tap-lab .tap-lab-back {
+  cursor: pointer; color: #edf2d7; background: none; border: 0; border-radius: 5px;
+  padding: 0; position: absolute; inset: 12px auto auto 0;
+  width: 24px; height: 24px; min-height: 0; min-width: 0;
+}
+.tap-lab-back svg { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; pointer-events: none; }
+.tap-lab-stage[data-mode="expanded"] .tap-lab-back { inset: 0; width: 48px; height: 48px; }
+.tap-lab-stage[data-mode="expanded"] .tap-lab-back svg { top: 15px; }
+.tap-lab-stage[data-outline="true"] .tap-lab-back { box-shadow: inset 0 0 0 2px #def782; background: #29351c; }
+.tap-lab-stage input { width: 100%; min-width: 0; height: 48px; padding: 0 9px; border: 1px solid #829786; border-radius: 9px; background: #25332c; color: #edf2d7; }
+.tap-lab-stage input::placeholder { color: #c3d1bf; opacity: 1; }
+.tap-lab-dot { position: absolute; left: 39px; top: 50%; transform: translate(-50%, -50%); width: 10px; height: 10px; border-radius: 50%; background: #f3b395; pointer-events: none; }
+.tap-lab .tap-lab-status { min-height: 3.2em; color: #def782; font-weight: 650; }
+.tap-lab .tap-lab-caption { font-size: 14px; color: #b9c5b0; }
